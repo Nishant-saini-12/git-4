@@ -1,0 +1,119 @@
+Build and host a REST API (POST /bfhl) that accepts an array of node strings, processes hierarchical
+relationships, and returns structured insights. Also build a frontend that lets users interact with the API.To build and host a REST API that accepts an array of node strings, processes hierarchical relationships, and returns structured insights, we can use Node.js with Express for the backend and React for the frontend. Below is a step-by-step guide to achieve this.   
+### Step 1: Set Up the Backend
+1. **Initialize a Node.js Project**:
+   ```bash
+   mkdir hierarchical-api
+   cd hierarchical-api
+   npm init -y
+   ```
+2. **Install Dependencies**:
+   ```bash
+    npm install express body-parser cors
+    ```
+3. **Create the Server**:
+   Create a file named `server.js` and add the following code:
+```javascript
+const express = require('express');
+const bodyParser = require('body-parser');
+const cors = require('cors');
+
+const app = express();
+app.use(bodyParser.json());
+app.use(cors());
+
+app.listen(3000, () => {
+  console.log('Server is running on port 3000');
+});
+
+
+
+API Specification
+Endpoint
+POST /bfhl
+Content-Type: application/json
+Request Body
+{
+ "data": ["A->B", "A->C", "B->D"]
+}
+Response Schema
+Field Type Description
+user_id string Format: "fullname_ddmmyyyy" e.g. "johndoe_17091999"
+email_id string Your college email address
+college_roll_number string Your college roll number
+hierarchies array Array of hierarchy objects (see Processing Rules)
+invalid_entries string[] Entries that did not match the valid node format
+duplicate_edges string[] Repeated edges after the first occurrence
+summary object total_trees, total_cycles, largest_tree_root
+
+### Step 2: Implement the API Logic
+In the `server.js` file, implement the logic to process the hierarchical relationships:
+```javascript
+app.post('/bfhl', (req, res) => {
+    const { data } = req.body;
+    const user_id = "fullname_ddmmyyyy"; // Replace with actual user ID
+    const email_id = "your_college_email@example.com"; // Replace with actual email
+    const college_roll_number = "your_college_roll_number"; // Replace with actual roll number
+
+    // Process the hierarchical relationships
+    // ... (implementation details)
+```
+    // For demonstration, let's assume we have processed the data and have the following results:
+    const hierarchies = []; // Populate with processed hierarchy objects
+    const invalid_entries = []; // Populate with invalid entries
+    const duplicate_edges = []; // Populate with duplicate edges
+    const summary = {
+        total_trees: 0, // Calculate total trees
+        total_cycles: 0, // Calculate total cycles
+        largest_tree_root: null // Determine the root of the largest tree
+    };
+
+    res.json({
+        user_id,
+        email_id,
+        college_roll_number,
+        hierarchies,
+        invalid_entries,
+        duplicate_edges,
+        summary
+    });
+});
+
+### Step 3: Set Up the Frontend
+1. **Initialize a React Project**:  
+```bash
+npx create-react-app hierarchical-frontend
+cd hierarchical-frontend
+```
+2. **Install Axios for API Requests**:
+```bash
+npm install axios
+
+### Step 4: Create the Frontend Components
+In the `src` folder, create a component named `HierarchyForm.js`:
+```javascript
+import React, { useState } from 'react';        
+import axios from 'axios';
+
+Frontend Requirements
+Build a single-page frontend that:
+• Has an input field or text area where users can enter the node list.
+• Has a Submit button that calls your hosted API at /bfhl.
+• Displays the API response in a readable, structured format - tree view, cards, or table - your
+choice. (good looking UI often attracts evaluator ☺).
+• Shows a clear error message if the API call fails.
+No specific framework is required. Plain HTML/CSS/JS, React, Vue, Next - anything works.
+
+
+
+
+    
+BACKEND REQUIREMENTS
+• The backend should be built using Node.js with Express.
+• The backend should accept a POST request at /bfhl with a JSON body containing an array of node strings.
+• The backend should process the hierarchical relationships and return structured insights as specified in the API specification.
+
+    
+
+
+
